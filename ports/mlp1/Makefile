@@ -1,5 +1,5 @@
-# Fugazi MLP1/RGDSPlus cross-build. Runs inside the mlp1-toolchain container.
-TC       := /opt/mlp1-toolchain
+# Fugazi MLP1/RGDSPlus cross-build. Runs inside the xylem-toolchain container.
+TC       := $(or $(TOOLCHAIN_DIR),/opt/xylem-toolchain)
 CC       := $(TC)/bin/aarch64-buildroot-linux-gnu-gcc
 SYSROOT  := $(TC)/aarch64-buildroot-linux-gnu/sysroot
 PLATFORM ?= mlp1
@@ -14,7 +14,7 @@ OUT      := $(FUGAZI)/ports/mlp1/pak/bin/fugazi
 PLATFORM_DEFINE := -DPLATFORM_MLP1
 endif
 MLP1_BUILD_PROFILE ?= release
-MLP1_FLAGS_MK ?= $(firstword $(wildcard /opt/mlp1-toolchain/umrk/mlp1-build-flags.mk /workspace/mlp1-toolchain/flags/mlp1-build-flags.mk))
+MLP1_FLAGS_MK ?= $(firstword $(wildcard $(or $(TOOLCHAIN_DIR),/opt/xylem-toolchain)/umrk/mlp1-build-flags.mk /workspace/xylem-toolchain/flags/umrk-build-flags.mk ../xylem-toolchain/flags/umrk-build-flags.mk))
 ifneq ($(MLP1_FLAGS_MK),)
 include $(MLP1_FLAGS_MK)
 else

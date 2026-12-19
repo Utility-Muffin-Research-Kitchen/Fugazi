@@ -71,7 +71,7 @@ test that needs no device:
 
 ## Build (MLP1)
 
-    ./scripts/build-mlp1.sh              # cross-compile the binary in the mlp1-toolchain container
+    ./scripts/build-mlp1.sh              # cross-compile the binary in the xylem-toolchain container
     make package-platform PLATFORM=mlp1  # build + assemble the pak
 
 These produce `ports/mlp1/pak/bin/fugazi` and `build/mlp1/package/Fugazi.pak`.
