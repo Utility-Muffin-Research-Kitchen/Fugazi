@@ -6,7 +6,7 @@ WORKSPACE="$(cd "$FUGAZI_DIR/.." && pwd)"   # siblings: Fugazi, Catastrophe, Jaw
 PLATFORM="${PLATFORM:-mlp1}"
 CATASTROPHE_DIR="${CATASTROPHE_DIR:-$WORKSPACE/Catastrophe}"
 CATASTROPHE_ABS="$(cd "$CATASTROPHE_DIR" && pwd)"
-IMAGE="${MLP1_TOOLCHAIN_IMAGE:-ghcr.io/utility-muffin-research-kitchen/mlp1-toolchain:local}"
+IMAGE="${MLP1_TOOLCHAIN_IMAGE:-ghcr.io/utility-muffin-research-kitchen/xylem-toolchain:local}"
 echo "=== Building Fugazi for $PLATFORM (Catastrophe: $CATASTROPHE_ABS) ==="
 docker run --rm \
 	-e MLP1_BUILD_PROFILE="${MLP1_BUILD_PROFILE:-release}" \
