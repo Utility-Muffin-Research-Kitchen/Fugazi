@@ -78,13 +78,16 @@ These produce `ports/mlp1/pak/bin/fugazi` and `build/mlp1/package/Fugazi.pak`.
 Requires sibling `Catastrophe/` and `Jawaka/` (for cJSON) checkouts in the
 workspace.
 
-Fugazi is a first-party Leaf app, so from the `Leaf` repo you can also build and
-deploy it directly:
+Fugazi is a first-party Leaf app. To try a build on a unit, stage it over SSH
+from the sibling `Leaf` checkout:
 
-    make stage-app APP=Fugazi DEVICE=mlp1   # build + deploy to a connected device
+    make -C ../Leaf xylem-stage XYLEM_STAGE_FLAGS="--pak $PWD/build/mlp1/package/Fugazi.pak"
 
-It is included in the default Leaf release ZIPs and installs to
-`Apps/mlp1/Fugazi.pak`.
+For an RG DS Plus, build with `PLATFORM=rgdsplus` and add
+`XYLEM_PLATFORM=rgdsplus`. Leaf's `--bundled` stages Fugazi with the other
+bundled apps.
+
+It is included in Leaf's release zips and installs to `Apps/<board>/Fugazi.pak`.
 
 ## Status
 
