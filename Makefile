@@ -27,11 +27,16 @@ endif
 i18n-pot:
 	python3 tools/i18n-extract.py
 
+I18N_LANGS := $(patsubst i18n/%.po,%,$(wildcard i18n/*.po))
+
 i18n-build:
-	python3 tools/i18n-po2tsv.py i18n/zh_CN.po -o build/i18n/zh_CN.tsv
+	@rm -rf build/i18n
+	@set -e; for lang in $(I18N_LANGS); do \
+		python3 tools/i18n-po2tsv.py "i18n/$$lang.po" -o "build/i18n/$$lang.tsv"; \
+	done
 
 i18n-check: i18n-build
-	python3 tools/i18n-extract.py --check --po i18n/zh_CN.po --gate 90
+	python3 tools/i18n-extract.py --check
 
 # Native test for the global-preset ownership module. No SDL, no GL, no device:
 # it runs on the host against tests/fixtures/global-preset.
