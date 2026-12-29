@@ -33,21 +33,22 @@ def source_ids():
 
 pot_path = ROOT / "i18n" / "fugazi.pot"
 pot = ids(pot_path)
-po_path = ROOT / "i18n" / "zh_CN.po"
-po = ids(po_path)
 source = (ROOT / "cmd" / "fugazi" / "main.c").read_text(encoding="utf-8")
-if not pot <= po:
-    raise SystemExit("PO is missing a POT key")
-entries = []
-for block in po_path.read_text(encoding="utf-8").split("\n\n"):
-    mid = re.search(r'^msgid "(.*)"$', block, re.M)
-    mstr = re.search(r'^msgstr "(.*)"$', block, re.M)
-    if mid and mstr and mid.group(1): entries.append((mid.group(1), mstr.group(1), "#, fuzzy" in block))
-if len({k for k, _, _ in entries}) != len(entries): raise SystemExit("PO contains duplicate keys")
-if any(k not in pot for k, _, _ in entries): raise SystemExit("PO contains orphan keys: " + repr([k for k, _, _ in entries if k not in pot][:3]))
-if any(v and fmt_sig(k) != fmt_sig(v) for k, v, _ in entries): raise SystemExit("PO contains placeholder mismatch")
-reviewed = sum(bool(v) and not f for k, v, f in entries if k in pot)
-if reviewed * 100 // max(1, len(pot)) < 90: raise SystemExit("PO reviewed coverage is below 90%")
+po_paths = sorted((ROOT / "i18n").glob("*.po"))
+for po_path in po_paths:
+    name = po_path.name
+    if not pot <= ids(po_path):
+        raise SystemExit(f"{name} is missing a POT key")
+    entries = []
+    for block in po_path.read_text(encoding="utf-8").split("\n\n"):
+        mid = re.search(r'^msgid "(.*)"$', block, re.M)
+        mstr = re.search(r'^msgstr "(.*)"$', block, re.M)
+        if mid and mstr and mid.group(1): entries.append((mid.group(1), mstr.group(1), "#, fuzzy" in block))
+    if len({k for k, _, _ in entries}) != len(entries): raise SystemExit(f"{name} contains duplicate keys")
+    if any(k not in pot for k, _, _ in entries): raise SystemExit(f"{name} contains orphan keys: " + repr([k for k, _, _ in entries if k not in pot][:3]))
+    if any(v and fmt_sig(k) != fmt_sig(v) for k, v, _ in entries): raise SystemExit(f"{name} contains placeholder mismatch")
+    reviewed = sum(bool(v) and not f for k, v, f in entries if k in pot)
+    if reviewed * 100 // max(1, len(pot)) < 90: raise SystemExit(f"{name} reviewed coverage is below 90%")
 if "fz_i18n_message" not in source or "fz_i18n_footer" not in source:
     raise SystemExit("Fugazi UI translation boundary is missing")
-print(f"i18n catalog check passed: {len(pot)} keys")
+print(f"i18n catalog check passed: {len(pot)} keys, {len(po_paths)} languages")

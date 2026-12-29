@@ -1034,16 +1034,15 @@ int main(int argc, char *argv[])
             cat_footer_item footer[5];
             int fc = 0;
             footer[fc++] = (cat_footer_item){ .button = CAT_BTN_B, .label = T("Quit") };
-            footer[fc++] = (cat_footer_item){ .button = CAT_BTN_Y, .label = T("Reset") };
-            /* Short labels: with the START action present these must all fit,
-               or Catastrophe collapses the overflow into a "+1" chip and the
-               Remove hint becomes invisible -- which is the one hint that must
-               always be visible. */
-            footer[fc++] = (cat_footer_item){ .button = CAT_BTN_X,
-                .label = state.use_test_pattern ? T("Image") : T("Pattern") };
+            /* The START action goes second: hints that don't fit collapse into
+               a "+1" chip from the end, and Remove must always be visible. In
+               longer languages, or at the largest text size, they don't all fit. */
             const char *action = preset_action_label();
             if (action)
                 footer[fc++] = (cat_footer_item){ .button = CAT_BTN_START, .label = action };
+            footer[fc++] = (cat_footer_item){ .button = CAT_BTN_Y, .label = T("Reset") };
+            footer[fc++] = (cat_footer_item){ .button = CAT_BTN_X,
+                .label = state.use_test_pattern ? T("Image") : T("Pattern") };
             footer[fc++] = (cat_footer_item){ .button = CAT_BTN_A, .label = T("Apply"), .is_confirm = true };
             cat_draw_footer(footer, fc);
         }
