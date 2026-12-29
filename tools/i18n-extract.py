@@ -33,6 +33,9 @@ def source_ids():
 
 pot_path = ROOT / "i18n" / "fugazi.pot"
 pot = ids(pot_path)
+missing = sorted(source_ids() - pot)
+if missing:
+    raise SystemExit("fugazi.pot is missing T() keys from main.c, add them there and to every .po: " + repr(missing))
 source = (ROOT / "cmd" / "fugazi" / "main.c").read_text(encoding="utf-8")
 po_paths = sorted((ROOT / "i18n").glob("*.po"))
 for po_path in po_paths:

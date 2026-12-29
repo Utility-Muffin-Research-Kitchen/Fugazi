@@ -2,14 +2,25 @@
 # Contributed by RobinC (Jawaka#293), 2026-11-28.
 # On import: two tuning descriptions shortened to fit their line, and a stray
 # line break before a full stop removed.
+# Curvature, Glow, Scanlines, Vignette, Brightness and Warmth were added later
+# (drafts, not from RobinC).
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Curvature"
+msgstr "Courbure"
 
 msgid "Screen edge bend"
 msgstr "Courbure du bord de l’écran"
 
+msgid "Glow"
+msgstr "Lueur"
+
 msgid "Soft light bleed"
 msgstr "Diffusion douce de la lumière"
+
+msgid "Scanlines"
+msgstr "Lignes de balayage"
 
 msgid "Dark line strength"
 msgstr "Intensité des lignes sombres"
@@ -26,11 +37,20 @@ msgstr "Masque de phosphore"
 msgid "Vertical grille lines"
 msgstr "Lignes verticales"
 
+msgid "Vignette"
+msgstr "Vignettage"
+
 msgid "Edge darkening"
 msgstr "Assombrissement des bords"
 
+msgid "Brightness"
+msgstr "Luminosité"
+
 msgid "Output gain"
 msgstr "Gain de sortie"
+
+msgid "Warmth"
+msgstr "Chaleur"
 
 msgid "Warm color tint"
 msgstr "Teinte chaude"

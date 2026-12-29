@@ -2,11 +2,20 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Curvature"
+msgstr "曲率"
+
 msgid "Screen edge bend"
 msgstr "屏幕边缘弯曲"
 
+msgid "Glow"
+msgstr "辉光"
+
 msgid "Soft light bleed"
 msgstr "柔和光晕"
+
+msgid "Scanlines"
+msgstr "扫描线"
 
 msgid "Dark line strength"
 msgstr "暗线强度"
@@ -23,11 +32,20 @@ msgstr "荧光面罩"
 msgid "Vertical grille lines"
 msgstr "垂直栅格线"
 
+msgid "Vignette"
+msgstr "暗角"
+
 msgid "Edge darkening"
 msgstr "边缘变暗"
 
+msgid "Brightness"
+msgstr "亮度"
+
 msgid "Output gain"
 msgstr "输出增益"
+
+msgid "Warmth"
+msgstr "暖色"
 
 msgid "Warm color tint"
 msgstr "暖色调"
