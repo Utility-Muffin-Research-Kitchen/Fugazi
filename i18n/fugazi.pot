@@ -2,10 +2,19 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Curvature"
+msgstr ""
+
 msgid "Screen edge bend"
 msgstr ""
 
+msgid "Glow"
+msgstr ""
+
 msgid "Soft light bleed"
+msgstr ""
+
+msgid "Scanlines"
 msgstr ""
 
 msgid "Dark line strength"
@@ -23,10 +32,19 @@ msgstr ""
 msgid "Vertical grille lines"
 msgstr ""
 
+msgid "Vignette"
+msgstr ""
+
 msgid "Edge darkening"
 msgstr ""
 
+msgid "Brightness"
+msgstr ""
+
 msgid "Output gain"
+msgstr ""
+
+msgid "Warmth"
 msgstr ""
 
 msgid "Warm color tint"

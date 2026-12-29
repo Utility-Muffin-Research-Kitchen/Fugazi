@@ -1021,10 +1021,14 @@ int main(int argc, char *argv[])
             cat_draw_text(font_small, "<", pad * 2, py, theme->highlight);
             char label_buf[160];
             snprintf(label_buf, sizeof(label_buf), "%s — %s", p->label, p->description);
-            cat_draw_text(font_small, label_buf, pad * 2 + arrow_w + pad, py, theme->text);
             int val_w = cat_measure_text(font_small, val_str);
+            /* Longer languages at a larger text size don't fit beside the value. */
+            int label_x = pad * 2 + arrow_w + pad;
+            int value_x = sw - pad * 2 - arrow_w - pad - val_w;
+            cat_draw_text_ellipsized(font_small, label_buf, label_x, py, theme->text,
+                                     value_x - pad - label_x);
             cat_draw_text(font_small, ">", sw - pad * 2 - arrow_w, py, theme->highlight);
-            cat_draw_text(font_small, val_str, sw - pad * 2 - arrow_w - pad - val_w, py, theme->text);
+            cat_draw_text(font_small, val_str, value_x, py, theme->text);
         }
 
         /* footer hints (only when the launcher has hints enabled) */
